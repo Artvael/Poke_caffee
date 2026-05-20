@@ -1,0 +1,967 @@
+/* 
+ * Pokémon Café - Cozy Pastel Theme Stylesheet
+ * Custom styles designed to overlay Bootstrap 5 with premium aesthetics
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@100..900&display=swap');
+
+:root {
+  /* Color Palette - Cozy, Pastel-Yellow, Cream & Coffee Warmth */
+  --bg-cream: #FAF6F0;
+  --bg-pastel-yellow: #FFF4D2;
+  --bg-light-yellow: #FFFDF9;
+  --color-primary: #FFE277; /* Pikachu Yellow */
+  --color-primary-hover: #F8D05C;
+  --color-primary-light: #FFF0B5;
+  --color-brown-dark: #3C2C20; /* Cozy Dark Coffee */
+  --color-brown-medium: #5C3D2E;
+  --color-brown-light: #865439;
+  --color-cream-dark: #EAD8C0;
+  --color-pastel-pink: #FFC4C4;
+  --color-pastel-green: #D3ECA7;
+  --color-pastel-blue: #A0E7E5;
+  --color-text: #4A3E3D;
+  
+  /* Fonts */
+  --font-title: 'Fredoka', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  
+  /* Styling Details */
+  --border-thick: 3px solid #3C2C20;
+  --border-thin: 2px solid #5C3D2E;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 8px;
+  --shadow-flat: 6px 6px 0px #3C2C20;
+  --shadow-flat-hover: 10px 10px 0px #3C2C20;
+  --transition-bounce: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Base Body Styles */
+body {
+  background-color: var(--bg-cream);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  overflow-x: hidden;
+  /* Soft, cute grid pattern on the background */
+  background-image: 
+    radial-gradient(rgba(92, 61, 46, 0.05) 1.5px, transparent 1.5px), 
+    radial-gradient(rgba(92, 61, 46, 0.05) 1.5px, var(--bg-cream) 1.5px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  color: var(--color-brown-dark);
+  font-weight: 600;
+}
+
+/* Glassmorphic Cozy Navbar */
+.navbar-cozy {
+  background: rgba(250, 246, 240, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: var(--border-thick);
+  transition: var(--transition-bounce);
+  padding: 0.8rem 1.5rem;
+}
+
+.navbar-brand-cozy {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  color: var(--color-brown-dark) !important;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-brand-cozy img, .navbar-brand-cozy svg {
+  transition: transform 0.5s ease;
+}
+
+.navbar-brand-cozy:hover img, .navbar-brand-cozy:hover svg {
+  transform: rotate(360deg) scale(1.15);
+}
+
+.nav-link-cozy {
+  font-family: var(--font-title);
+  color: var(--color-brown-dark) !important;
+  font-weight: 500;
+  padding: 0.6rem 1.2rem !important;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-bounce);
+}
+
+.nav-link-cozy:hover {
+  background-color: var(--bg-pastel-yellow);
+  transform: translateY(-2px);
+}
+
+.nav-link-cozy.active {
+  background-color: var(--color-primary);
+  border: var(--border-thin);
+}
+
+/* Cozy Hero Section Card */
+.hero-card {
+  background: var(--bg-pastel-yellow);
+  border: var(--border-thick);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-flat);
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-bounce);
+}
+
+.hero-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-flat-hover);
+}
+
+.hero-subtitle {
+  color: var(--color-brown-light);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+/* Floating Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes steam {
+  0% { transform: translateY(0px) scale(0.9); opacity: 0.1; }
+  50% { transform: translateY(-8px) scale(1.1); opacity: 0.5; }
+  100% { transform: translateY(-20px) scale(1.3); opacity: 0; }
+}
+
+.float-img {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Steam Effect for Coffee Cup */
+.steam-container {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: -15px;
+}
+
+.steam-line {
+  width: 4px;
+  height: 25px;
+  background: rgba(92, 61, 46, 0.3);
+  border-radius: 4px;
+  animation: steam 2.5s infinite ease-in-out;
+}
+
+.steam-line:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.steam-line:nth-child(3) {
+  animation-delay: 1s;
+}
+
+/* Interactive Filter Buttons */
+.filter-btn {
+  font-family: var(--font-title);
+  background-color: var(--bg-light-yellow);
+  color: var(--color-brown-dark);
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 1.5rem;
+  font-weight: 600;
+  transition: var(--transition-bounce);
+  box-shadow: 4px 4px 0px var(--color-brown-dark);
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background-color: var(--color-primary);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--color-brown-dark);
+  color: var(--color-brown-dark);
+}
+
+.filter-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--color-brown-dark);
+}
+
+/* Pokémon Cafe Menu Card (Premium Neobrutalism) */
+.cafe-card {
+  background-color: var(--bg-light-yellow);
+  border: var(--border-thick);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-flat);
+  transition: var(--transition-bounce);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.cafe-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-flat-hover);
+}
+
+.cafe-img-container {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+  border-bottom: var(--border-thick);
+  background-color: var(--color-primary-light);
+}
+
+.cafe-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-bounce);
+}
+
+.cafe-card:hover .cafe-img {
+  transform: scale(1.08) rotate(1deg);
+}
+
+.cafe-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: var(--color-primary);
+  color: var(--color-brown-dark);
+  font-family: var(--font-title);
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 2px 2px 0px var(--color-brown-dark);
+  z-index: 10;
+}
+
+.cafe-badge.badge-desserts {
+  background-color: var(--color-pastel-pink);
+}
+
+.cafe-badge.badge-drinks {
+  background-color: var(--color-pastel-blue);
+}
+
+.cafe-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.cafe-title {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.cafe-desc {
+  font-size: 0.95rem;
+  color: #6C5B50;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.cafe-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  border-top: 1.5px dashed var(--color-cream-dark);
+  padding-top: 1rem;
+}
+
+.cafe-price {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-brown-light);
+}
+
+.cafe-btn {
+  background-color: var(--color-primary);
+  color: var(--color-brown-dark);
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  font-family: var(--font-title);
+  transition: var(--transition-bounce);
+  box-shadow: 2px 2px 0px var(--color-brown-dark);
+  font-size: 0.9rem;
+}
+
+.cafe-btn:hover {
+  background-color: var(--color-primary-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--color-brown-dark);
+}
+
+.cafe-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--color-brown-dark);
+}
+
+/* Database Warning & Success Badges */
+.db-alert {
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-flat);
+  margin-bottom: 2rem;
+}
+
+/* Custom Interactive Steaming Cup SVG (Pure CSS drawing) */
+.cup-wrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+}
+
+.cup-body {
+  width: 120px;
+  height: 100px;
+  background-color: var(--color-primary);
+  border: var(--border-thick);
+  border-radius: 0 0 50px 50px;
+  position: absolute;
+  bottom: 20px;
+  left: 30px;
+}
+
+.cup-handle {
+  width: 40px;
+  height: 60px;
+  border: var(--border-thick);
+  border-radius: 0 30px 30px 0;
+  position: absolute;
+  bottom: 40px;
+  right: 15px;
+  z-index: -1;
+}
+
+.cup-saucer {
+  width: 160px;
+  height: 16px;
+  background-color: var(--color-brown-medium);
+  border: var(--border-thick);
+  border-radius: 10px;
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+}
+
+.cup-face {
+  position: absolute;
+  top: 30px;
+  left: 25px;
+  display: flex;
+  gap: 30px;
+}
+
+.cup-eye {
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-brown-dark);
+  border-radius: 50%;
+}
+
+.cup-blush {
+  width: 14px;
+  height: 8px;
+  background-color: var(--color-pastel-pink);
+  border-radius: 50%;
+  position: absolute;
+  top: 36px;
+}
+
+.cup-blush-left { left: 10px; }
+.cup-blush-right { right: 10px; }
+
+.cup-smile {
+  width: 16px;
+  height: 10px;
+  border-bottom: 3px solid var(--color-brown-dark);
+  border-radius: 0 0 10px 10px;
+  position: absolute;
+  top: 38px;
+  left: 47px;
+}
+
+/* Eevee and Pikachu Ear decorative CSS elements on the Cup */
+.cup-ear-left {
+  width: 25px;
+  height: 50px;
+  background-color: var(--color-primary);
+  border: var(--border-thick);
+  border-bottom: none;
+  border-radius: 50% 50% 0 0;
+  position: absolute;
+  top: 45px;
+  left: 20px;
+  transform: rotate(-35deg);
+  z-index: 1;
+}
+
+.cup-ear-right {
+  width: 25px;
+  height: 50px;
+  background-color: var(--color-primary);
+  border: var(--border-thick);
+  border-bottom: none;
+  border-radius: 50% 50% 0 0;
+  position: absolute;
+  top: 45px;
+  left: 115px;
+  transform: rotate(35deg);
+  z-index: 1;
+}
+
+.cup-ear-left::after {
+  content: '';
+  width: 11px;
+  height: 25px;
+  background-color: var(--color-brown-dark);
+  position: absolute;
+  top: 0;
+  left: 4px;
+  border-radius: 50% 50% 0 0;
+}
+
+.cup-ear-right::after {
+  content: '';
+  width: 11px;
+  height: 25px;
+  background-color: var(--color-brown-dark);
+  position: absolute;
+  top: 0;
+  left: 4px;
+  border-radius: 50% 50% 0 0;
+}
+
+/* Footer style */
+footer {
+  border-top: var(--border-thick);
+  background-color: var(--bg-pastel-yellow);
+  color: var(--color-brown-dark);
+  padding: 3rem 0;
+}
+
+.footer-logo {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   PREMIUM NEOBRUTALISM ANIMATIONS & EFFECTS
+   ========================================================================== */
+
+/* 1. Reflective Diagonal Glass Shine Sweep on Cards */
+.cafe-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.cafe-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: none;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cafe-card:hover::after {
+  left: 150%;
+  transition: all 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* 2. Interactive Coffee Cup Facials on Hover */
+.cup-wrapper:hover .cup-eye:nth-child(2) {
+  height: 3px;
+  border-radius: 0;
+  margin-top: 4px;
+}
+
+.cup-wrapper:hover .cup-smile {
+  transform: scaleY(1.3);
+}
+
+.cup-wrapper:hover .cup-blush {
+  background-color: #FFA3A3;
+  transform: scale(1.3);
+  box-shadow: 0 0 8px rgba(255, 196, 196, 0.6);
+}
+
+/* 3. Floating Sparkle Background Icons inside Hero Card */
+.hero-sparkle {
+  position: absolute;
+  font-size: 1.6rem;
+  opacity: 0.12;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sparkle-1 { top: 12%; left: 8%; animation: float-sparkle 6s infinite ease-in-out; }
+.sparkle-2 { top: 78%; left: 18%; animation: float-sparkle 8s infinite ease-in-out; animation-delay: 1.2s; }
+.sparkle-3 { top: 22%; right: 12%; animation: float-sparkle 7s infinite ease-in-out; animation-delay: 2.3s; }
+.sparkle-4 { top: 62%; right: 28%; animation: float-sparkle 9s infinite ease-in-out; animation-delay: 0.6s; }
+
+@keyframes float-sparkle {
+  0% { transform: translateY(0px) rotate(0deg) scale(1); }
+  50% { transform: translateY(-18px) rotate(180deg) scale(1.25); opacity: 0.35; }
+  100% { transform: translateY(0px) rotate(360deg) scale(1); }
+}
+
+/* 4. Magical Falling Stardust Cursor Sparkles */
+.cursor-sparkle {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-brown-dark);
+  z-index: 9999;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.8s ease;
+  transform: translate(-50%, -50%);
+}
+
+/* 5. Custom Neobrutalist Bouncy Toast Notifications */
+.poke-toast {
+  background-color: var(--bg-light-yellow);
+  color: var(--color-brown-dark);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  box-shadow: 5px 5px 0px var(--color-brown-dark);
+  padding: 1.2rem;
+  margin-top: 0.8rem;
+  min-width: 330px;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  transform: translateX(130%) scale(0.85);
+  transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+.poke-toast.show {
+  transform: translateX(0) scale(1);
+}
+
+.poke-toast-icon {
+  background-color: var(--color-primary);
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  border: var(--border-thin);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  animation: bounce-icon 2s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
+@keyframes bounce-icon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.poke-toast-body {
+  flex-grow: 1;
+}
+
+.poke-toast-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+  font-size: 1.1rem;
+}
+
+.poke-toast-msg {
+  font-size: 0.88rem;
+  color: #6C5B50;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* 6. Scroll Reveal Transitions */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.25), transform 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+}
+
+.scroll-reveal.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 7. Subtle Float for Sidebar & Navbar items */
+.navbar-cozy:hover {
+  border-bottom-color: var(--color-primary);
+}
+
+.nav-link-cozy:hover {
+  box-shadow: 3px 3px 0px var(--color-brown-dark);
+  border: var(--border-thin);
+}
+
+/* ==========================================================================
+   ADVANCED INTERACTIVE ANIMATIONS (SPRING PHYSICS, 3D CARDS, BURSTS, POKEBALL)
+   ========================================================================== */
+
+/* --- 1. SPRING DUAL-RING CUSTOM CURSOR & TOOLTIPS --- */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-brown-dark);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate3d(-50%, -50%, 0);
+  transition: width 0.2s, height 0.2s, background-color 0.2s, opacity 0.3s;
+  will-change: transform;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid var(--color-brown-dark);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate3d(-50%, -50%, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, width, height, border-radius, background-color, border-color, box-shadow;
+  transition: 
+    width 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+    height 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+    border-radius 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 0.3s;
+}
+
+.cursor-tooltip {
+  font-family: var(--font-title);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-brown-dark);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Custom Cursor States based on body classes */
+body.cursor-hover-link .custom-cursor {
+  transform: translate3d(-50%, -50%, 0) scale(0.5);
+  background-color: var(--color-brown-medium);
+}
+body.cursor-hover-link .custom-cursor-ring {
+  width: 48px;
+  height: 48px;
+  border-color: var(--color-brown-medium);
+  background-color: rgba(255, 226, 119, 0.2);
+}
+
+body.cursor-hover-order .custom-cursor {
+  opacity: 0;
+}
+body.cursor-hover-order .custom-cursor-ring {
+  width: 82px;
+  height: 82px;
+  border-color: var(--color-brown-dark);
+  background-color: var(--color-primary);
+  box-shadow: 4px 4px 0px var(--color-brown-dark);
+}
+body.cursor-hover-order .cursor-tooltip {
+  opacity: 1;
+  transform: scale(1);
+}
+
+body.cursor-hover-ban .custom-cursor {
+  opacity: 0;
+}
+body.cursor-hover-ban .custom-cursor-ring {
+  width: 82px;
+  height: 82px;
+  border-color: var(--color-brown-dark);
+  background-color: var(--color-pastel-pink);
+  box-shadow: 4px 4px 0px var(--color-brown-dark);
+}
+body.cursor-hover-ban .cursor-tooltip {
+  opacity: 1;
+  transform: scale(1);
+}
+
+body.cursor-hover-cook .custom-cursor {
+  opacity: 0;
+}
+body.cursor-hover-cook .custom-cursor-ring {
+  width: 82px;
+  height: 82px;
+  border-color: var(--color-brown-dark);
+  background-color: var(--color-pastel-green);
+  box-shadow: 4px 4px 0px var(--color-brown-dark);
+}
+body.cursor-hover-cook .cursor-tooltip {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Hide native cursor for interactive desktops */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active, 
+  body.custom-cursor-active a, 
+  body.custom-cursor-active button,
+  body.custom-cursor-active select,
+  body.custom-cursor-active input,
+  body.custom-cursor-active textarea,
+  body.custom-cursor-active [role="button"],
+  body.custom-cursor-active .filter-btn,
+  body.custom-cursor-active .cafe-btn {
+    cursor: none !important;
+  }
+}
+
+/* Completely hide on mobile / touch screen */
+@media (max-width: 991px), (hover: none) {
+  .custom-cursor, .custom-cursor-ring {
+    display: none !important;
+  }
+}
+
+/* --- 2. 3D CARD PERSPECTIVE TILT & REFLECTIVE GLARE --- */
+.animate-card {
+  perspective: 1000px;
+}
+
+.cafe-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cafe-card > * {
+  transform: translateZ(0); /* baseline for layer rendering */
+}
+
+.cafe-img-container {
+  transform: translateZ(20px);
+  transform-style: preserve-3d;
+}
+
+.cafe-badge {
+  transform: translateZ(35px);
+}
+
+.cafe-title {
+  transform: translateZ(15px);
+}
+
+.cafe-desc {
+  transform: translateZ(10px);
+}
+
+.cafe-footer {
+  transform: translateZ(15px);
+}
+
+/* Card Glare Dynamic Radial Gradient Overlay */
+.card-glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: overlay;
+  will-change: background, opacity;
+  border-radius: var(--radius-lg);
+}
+
+.cafe-card:hover .card-glare {
+  opacity: 1;
+}
+
+/* --- 3. MAGICAL CLICK-BURST PARTICLE RING --- */
+.click-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10001;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(-50%, -50%, 0) scale(1);
+  will-change: transform, opacity;
+}
+
+.click-particle.animate {
+  animation: particle-fade-burst 0.65s cubic-bezier(0.1, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes particle-fade-burst {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx), var(--dy), 0) scale(0) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* --- 4. SPINNING POKÉBALL SCROLL PROGRESS TRACKER --- */
+.scroll-tracker {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 56px;
+  height: 56px;
+  z-index: 999;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--bg-light-yellow);
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0px var(--color-brown-dark);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+  will-change: transform, box-shadow;
+}
+
+.scroll-tracker:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 6px 6px 0px var(--color-brown-dark);
+}
+
+.scroll-tracker:active {
+  transform: translateY(2px) scale(0.95);
+  box-shadow: 2px 2px 0px var(--color-brown-dark);
+}
+
+.scroll-circle-svg {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 56px;
+  height: 56px;
+  transform: rotate(-90deg); /* align starting point at top */
+  pointer-events: none;
+}
+
+.scroll-circle-bg {
+  stroke: rgba(92, 61, 46, 0.1);
+  stroke-width: 4px;
+}
+
+.scroll-circle-progress {
+  stroke: var(--color-primary); /* Pikachu yellow indicator */
+  stroke-width: 4px;
+  stroke-linecap: round;
+  stroke-dasharray: 150.79; /* 2 * PI * 24 */
+  stroke-dashoffset: 150.79;
+  will-change: stroke-dashoffset;
+}
+
+/* Pure CSS Pokéball indicator */
+.scroll-pokeball {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid var(--color-brown-dark);
+  overflow: hidden;
+  background-color: var(--bg-light-yellow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  will-change: transform;
+}
+
+.pokeball-half.top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background-color: var(--color-pastel-pink); /* Jigglypuff/Red Pastel */
+  border-bottom: 1.5px solid var(--color-brown-dark);
+}
+
+.pokeball-center-band {
+  position: absolute;
+  top: calc(50% - 1.2px);
+  left: 0;
+  width: 100%;
+  height: 2.4px;
+  background-color: var(--color-brown-dark);
+}
+
+.pokeball-center-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 9px;
+  height: 9px;
+  background-color: var(--bg-light-yellow);
+  border: 2px solid var(--color-brown-dark);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.pokeball-center-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3px;
+  height: 3px;
+  background-color: var(--color-brown-dark);
+  border-radius: 50%;
+}
